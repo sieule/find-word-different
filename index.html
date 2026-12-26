@@ -2,29 +2,62 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Tìm các từ khác biệt giữa 2 đoạn văn bản</title>
     <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Tìm các từ khác biệt giữa 2 đoạn văn bản</h1>
-        <!-- Input textboxes -->
-        <div class="container">
-            <textarea id="text1" placeholder="Nhập văn bản 1"></textarea>
-            <textarea id="text2" placeholder="Nhập văn bản 2"></textarea>
+    <a href="/" class="home-btn" title="Home">
+        <span aria-hidden="true">🏠</span>
+        <span data-i18n="button_home">Về trang chủ</span>
+    </a>
+
+    <div class="lang-selector">
+        <label for="langSelect" data-i18n="lang_label">Ngôn ngữ</label>
+        <select id="langSelect">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+        </select>
+    </div>
+
+    <main class="container">
+        <h1 data-i18n="heading">Tìm các từ khác biệt giữa 2 đoạn văn bản</h1>
+
+        <div class="diff-grid">
+            <!-- Cột 1: Nhập → Kết quả -->
+            <section class="diff-column">
+                <div class="column-header">
+                    <span class="column-badge">1</span>
+                </div>
+                <textarea id="text1" class="input-area"
+                          data-i18n-placeholder="placeholder_text1"
+                          placeholder="Nhập văn bản 1"
+                          spellcheck="false"></textarea>
+                <textarea id="output1" class="output-area" readonly
+                          spellcheck="false"></textarea>
+            </section>
+
+            <!-- Cột 2: Nhập → Kết quả -->
+            <section class="diff-column">
+                <div class="column-header">
+                    <span class="column-badge">2</span>
+                </div>
+                <textarea id="text2" class="input-area"
+                          data-i18n-placeholder="placeholder_text2"
+                          placeholder="Nhập văn bản 2"
+                          spellcheck="false"></textarea>
+                <textarea id="output2" class="output-area" readonly
+                          spellcheck="false"></textarea>
+            </section>
         </div>
-  
-         <button onclick="compareText()">So sánh</button>
-  
-        <!-- Output textboxes -->
-        <div class="container output-container">
-            <textarea id="output1" readonly></textarea>
-            <textarea id="output2" readonly></textarea>
-        </div>
+
+        <button id="compare-button" class="btn btn-primary"
+                data-i18n="button_compare">So sánh</button>
+    </main>
 
     <script src="script.js"></script>
-
 </body>
 </html>
